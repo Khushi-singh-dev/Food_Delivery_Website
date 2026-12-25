@@ -1,135 +1,76 @@
-# 🍔 YumLicious – Food Delivery Website
+# yumLicious
 
-A modern, responsive, and visually appealing Food Delivery Website built using HTML, CSS, and JavaScript.  
-This project focuses on creating a clean user interface, responsive layouts, and an engaging frontend experience for food ordering platforms.
+A responsive food-ordering experience built with React and Vite. Browse the menu, search and filter dishes, build a basket, and try the demo checkout.
 
----
+[Live demo](https://khushi-singh-dev.github.io/Food_Delivery_Website/)
 
-# 🚀 Live Demo
+## Run locally
 
-🌐 **Website:**  
-https://khushi-singh-dev.github.io/Food_Delivery_Website/
-
----
-
-# 📸 Preview
-
-<img width="1893" height="876" alt="YumLicious Preview" src="https://github.com/user-attachments/assets/d3c34b3b-fe93-4df6-9212-9f952e453cbc" />
-
----
-
-# ✨ Features
-
-✅ Fully responsive design  
-✅ Modern navigation bar  
-✅ Attractive hero section  
-✅ Food menu showcase section  
-✅ Smooth hover effects & transitions  
-✅ Call-to-action buttons  
-✅ Multiple pages support  
-✅ Beginner-friendly clean code structure  
-✅ Mobile-friendly layout  
-✅ Organized project structure  
-
----
-
-# 🛠️ Tech Stack
-
-| Technology | Purpose |
-|------------|----------|
-| HTML5 | Website structure |
-| CSS3 | Styling & responsiveness |
-| JavaScript | Interactivity |
-| Git & GitHub | Version control & deployment |
-
----
-
-# 📂 Folder Structure
-
-```txt
-Food-Delivery-Website/
-│
-├── index.html
-├── style.css
-├── script.js
-├── Orders.html
-├── cart.html
-├── About.html
-├── Contact.html
-├── images/
-│   └── All project images
-└── README.md
+```bash
+npm install
+npm run dev
 ```
 
----
+Create a production build with `npm run build`, or preview it locally with `npm run preview`.
+Run the catalog validation tests with `npm test`.
 
-# 🎯 Key Learning Outcomes
+## Deploy to GitHub Pages
 
-This project helped me improve:
+The included GitHub Actions workflow builds and deploys the site when changes are pushed to `main`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The build includes a not-found fallback so app routes continue to work when opened directly.
 
-- Responsive Web Design
-- Flexbox & CSS Layouts
-- Navigation Bar Design
-- UI/UX Design Basics
-- Project Structuring
-- GitHub Deployment
-- Frontend Development Fundamentals
+## Features
 
----
+- Responsive menu, category filters, and dish search
+- Persistent basket with quantity controls and delivery estimate
+- Demo checkout and order history stored in this browser's local storage
+- About and contact pages, accessible navigation, and small-screen menu
+- Live-updating Firestore menu catalog; category filters follow the published menu
 
-# 📱 Responsive Design
+## Tech
 
-The website is optimized for:
+- React and React Router
+- Firebase Firestore
+- Vite
+- Lucide icons
+- CSS with responsive layouts and reduced-motion support
 
-- 💻 Desktop
-- 📱 Mobile
-- 📲 Tablet
+## Firebase
 
----
+The menu connects to Firestore when Firebase is configured. Until then, the home page clearly labels the bundled dishes as a sample preview.
 
-# ⚡ Future Improvements
+1. Copy `.env.example` to `.env.local` and fill in the public web-app values from Firebase project settings.
+2. Create a Firestore collection named `menuItems`.
+3. Add menu documents with these fields:
 
-🔹 Add backend integration  
-🔹 Add login & signup authentication  
-🔹 Add shopping cart functionality  
-🔹 Add payment gateway integration  
-🔹 Add dark mode  
-🔹 Add food filtering & search  
-🔹 Add animations using JavaScript  
-🔹 Connect with database  
+```json
+{
+  "name": "Chocolate brownie",
+  "description": "Warm chocolate brownie with vanilla cream",
+  "category": "Desserts",
+  "price": 150,
+  "rating": 4.8,
+  "imageUrl": "https://your-firebase-storage-image-url",
+  "available": true,
+  "isPopular": false,
+  "searchTerms": ["brownie", "chocolate", "dessert"],
+  "deliveryTime": "20–25 min"
+}
+```
 
----
+For GitHub Pages, also set repository Actions variables named `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, and `VITE_FIREBASE_APP_ID`; local `.env.local` values are ignored by git and are not uploaded.
 
-# 🧠 Challenges Faced
+Only documents with `available: true` are displayed. New or changed documents update the menu, search, categories, images, prices, and ratings automatically. Prices and ratings must be real numeric values in Firestore; the app does not invent them. Search discovers dishes in this published catalog, not every food on the internet. Firestore is not a full-text search engine, so a very large catalog may need a dedicated search service.
 
-- Making the layout responsive on small devices
-- Managing spacing and alignment
-- Creating reusable UI sections
-- Improving overall design consistency
+Configure Firestore rules to permit public reads of available menu documents and deny client writes. The client only reads this catalog; authentication, cloud order storage, contact-message storage, and payment processing are not included. Firebase web config is public client configuration—never put a service-account key in the app or `.env.local`.
 
----
+## Project structure
 
-# 🤝 Connect With Me
-
-### 👩‍💻 Khushi Singh
-
-- GitHub: https://github.com/khushi-singh-dev
-- LinkedIn: https://linkedin.com/in/khushi-singh-68294028b
-- YouTube: https://www.youtube.com/@KHUSHISATISHSINGH211
-
----
-
-# ⭐ Support
-
-If you liked this project:
-
-⭐ Star the repository  
-🍴 Fork the project  
-📢 Share your feedback
-
----
-
-# 📌 Project Status
-
-✅ Completed  
-🚀 Continuously improving and adding new features
+```text
+src/
+  App.jsx
+  main.jsx
+  style.css
+img/
+package.json
+vite.config.js
+```
