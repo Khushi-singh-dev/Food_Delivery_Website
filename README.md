@@ -2,7 +2,10 @@
 
 A responsive food-ordering experience built with React and Vite. Browse the menu, search and filter dishes, build a basket, and try the demo checkout.
 
-[Live demo](https://khushi-singh-dev.github.io/Food_Delivery_Website/)
+- [GitHub Pages site](https://khushi-singh-dev.github.io/Food_Delivery_Website/)
+- [Deploy this repository to Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FKhushi-singh-dev%2FFood_Delivery_Website)
+
+The Vercel link starts a new deployment; Vercel has not assigned a live project URL yet. GitHub Pages must use the **GitHub Actions** source in repository settings for the deployed build to be served.
 
 ## Run locally
 
@@ -17,6 +20,10 @@ Run the catalog validation tests with `npm test`.
 ## Deploy to GitHub Pages
 
 The included GitHub Actions workflow builds and deploys the site when changes are pushed to `main`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The build includes a not-found fallback so app routes continue to work when opened directly.
+
+## Deploy to Vercel
+
+Import the repository using the link above. Vercel is configured to build with `npm run build`, publish `dist`, and route app pages correctly. Vercel account authorization is required to create the project and receive its live URL.
 
 ## Features
 
@@ -58,6 +65,7 @@ The menu connects to Firestore when Firebase is configured. Until then, the home
 ```
 
 For GitHub Pages, also set repository Actions variables named `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, and `VITE_FIREBASE_APP_ID`; local `.env.local` values are ignored by git and are not uploaded.
+For Vercel, add the same names under **Project Settings → Environment Variables**.
 
 Only documents with `available: true` are displayed. New or changed documents update the menu, search, categories, images, prices, and ratings automatically. Prices and ratings must be real numeric values in Firestore; the app does not invent them. Search discovers dishes in this published catalog, not every food on the internet. Firestore is not a full-text search engine, so a very large catalog may need a dedicated search service.
 
