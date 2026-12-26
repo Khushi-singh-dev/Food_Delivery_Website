@@ -44,6 +44,8 @@ Restaurant documents in `restaurants` need `name`, `cuisine`, `description`, `de
 
 Menu documents in `menuItems` need `name`, `description`, `category`, `price` (number), `restaurantId` (restaurant document ID), `imageUrl` (HTTPS URL), `deliveryTime`, `tag`, and `available` (boolean). Set `available` to `true` to list the item. The app calculates category choices and search matches from the live documents.
 
+If Firebase is connected but no available menu items are published yet, the home page shows clearly labeled sample dishes and a sample kitchen. These preview dishes can be searched, added to the browser-only basket, and saved as favourites when signed in; they are not live Firestore menu items.
+
 Delivery settings are stored at `settings/delivery`; the admin dashboard can edit those values. They are only a preview estimate and do not activate real delivery.
 
 ## Preview-only features and future upgrade

@@ -293,16 +293,19 @@ function HomePage({ menuItems, restaurants, deliverySettings, catalogStatus, cat
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
   const { user } = useAuth();
+  const showSamplePreview = catalogStatus === "demo" || catalogStatus === "empty" || catalogStatus === "error";
+  const visibleMenuItems = showSamplePreview && menuItems.length === 0 ? sampleDishes : menuItems;
+  const visibleRestaurants = showSamplePreview && restaurants.length === 0 ? sampleRestaurants : restaurants;
   const restaurantNames = useMemo(
-    () => new Map(restaurants.map((restaurant) => [restaurant.id, restaurant.name])),
-    [restaurants],
+    () => new Map(visibleRestaurants.map((restaurant) => [restaurant.id, restaurant.name])),
+    [visibleRestaurants],
   );
   const dishesWithRestaurants = useMemo(
-    () => menuItems.map((dish) => ({
+    () => visibleMenuItems.map((dish) => ({
       ...dish,
       restaurantName: restaurantNames.get(dish.restaurantId) ?? "",
     })),
-    [menuItems, restaurantNames],
+    [visibleMenuItems, restaurantNames],
   );
   const { favoriteIds, toggleDishFavorite } = useFavorites(user, setNotice);
   const categoryOptions = useMemo(
@@ -338,7 +341,7 @@ function HomePage({ menuItems, restaurants, deliverySettings, catalogStatus, cat
           </form>
           <div className="hero-perks">
             <span><Truck size={17} /> Local checkout preview only</span>
-            <span><Store size={17} /> {restaurants.length} local {restaurants.length === 1 ? "kitchen" : "kitchens"}</span>
+            <span><Store size={17} /> {visibleRestaurants.length} {showSamplePreview ? "sample " : "local "}{visibleRestaurants.length === 1 ? "kitchen" : "kitchens"}</span>
           </div>
         </div>
         <div className="hero-art" role="img" aria-label="Freshly prepared pizza">
@@ -365,7 +368,7 @@ function HomePage({ menuItems, restaurants, deliverySettings, catalogStatus, cat
         {catalogMessage && <div className={`catalog-notice catalog-notice-${catalogStatus}`} role="status">{catalogMessage}</div>}
         {catalogStatus === "demo" && <div className="catalog-notice catalog-notice-demo" role="status">Sample menu preview. Connect Firebase to load live food images, prices, and ratings.</div>}
         {catalogStatus === "loading" && <div className="catalog-notice catalog-notice-loading" role="status">Loading the live menu…</div>}
-        {catalogStatus === "empty" && <div className="catalog-notice catalog-notice-empty" role="status">The live menu is empty right now. Check back soon.</div>}
+        {catalogStatus === "empty" && <div className="catalog-notice catalog-notice-empty" role="status">No live dishes are published in Firestore yet. Sample dishes are shown below so you can try search, favourites, and your basket while you add your live menu.</div>}
         {catalogStatus === "loading" ? (
           <div className="empty-state menu-empty"><Sparkles size={28} /><h3>Finding the freshest bites</h3><p>Loading the live menu and today’s availability.</p></div>
         ) : filteredDishes.length ? (
@@ -373,13 +376,13 @@ function HomePage({ menuItems, restaurants, deliverySettings, catalogStatus, cat
             {filteredDishes.map((dish) => <DishCard key={dish.id} dish={dish} setNotice={setNotice} isFavorite={favoriteIds.has(dish.id)} onFavorite={() => toggleDishFavorite(dish)} />)}
           </div>
         ) : (
-          <div className="empty-state menu-empty"><Search size={28} /><h3>{catalogStatus === "empty" ? "The kitchen is quiet for now" : "No bites found just yet"}</h3><p>{catalogStatus === "empty" ? "There are no published menu items at the moment." : "Try another search or choose a different category."}</p><button className="button button-outline" type="button" onClick={() => { setQuery(""); setActiveCategory("All"); }}>Show everything</button></div>
+          <div className="empty-state menu-empty"><Search size={28} /><h3>No bites found just yet</h3><p>Try another search or choose a different category.</p><button className="button button-outline" type="button" onClick={() => { setQuery(""); setActiveCategory("All"); }}>Show everything</button></div>
         )}
       </section>
 
       <section className="restaurants-section" aria-labelledby="restaurants-heading">
-        <div className="section-heading"><div><span className="eyebrow">LOCAL KITCHENS, GOOD PEOPLE</span><h2 id="restaurants-heading">Meet the <span>neighbourhood.</span></h2></div><span className="restaurant-count">{restaurants.length} {restaurants.length === 1 ? "kitchen" : "kitchens"}</span></div>
-        {restaurants.length ? <div className="restaurant-grid">{restaurants.map((restaurant) => <button className="restaurant-card" type="button" key={restaurant.id} onClick={() => { setQuery(restaurant.name); setActiveCategory("All"); document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" }); }}><span className="restaurant-mark"><Store size={21} /></span><span className="restaurant-card-copy"><strong>{restaurant.name}</strong><small>{restaurant.cuisine || "Kitchen favourites"}</small><small><Clock3 size={13} /> {restaurant.deliveryTime || "Delivery time varies"}</small></span><ArrowRight size={17} /></button>)}</div> : <div className="empty-state"><Store size={26} /><h3>New kitchens are coming soon</h3><p>We’ll show local restaurants here as soon as they join.</p></div>}
+        <div className="section-heading"><div><span className="eyebrow">LOCAL KITCHENS, GOOD PEOPLE</span><h2 id="restaurants-heading">Meet the <span>neighbourhood.</span></h2></div><span className="restaurant-count">{visibleRestaurants.length} {showSamplePreview ? "sample " : ""}{visibleRestaurants.length === 1 ? "kitchen" : "kitchens"}</span></div>
+        {visibleRestaurants.length ? <div className="restaurant-grid">{visibleRestaurants.map((restaurant) => <button className="restaurant-card" type="button" key={restaurant.id} onClick={() => { setQuery(restaurant.name); setActiveCategory("All"); document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" }); }}><span className="restaurant-mark"><Store size={21} /></span><span className="restaurant-card-copy"><strong>{restaurant.name}</strong><small>{restaurant.cuisine || "Kitchen favourites"}</small><small><Clock3 size={13} /> {restaurant.deliveryTime || "Delivery time varies"}</small></span><ArrowRight size={17} /></button>)}</div> : <div className="empty-state"><Store size={26} /><h3>New kitchens are coming soon</h3><p>We’ll show local restaurants here as soon as they join.</p></div>}
       </section>
 
       <section className="delivery-callout">
