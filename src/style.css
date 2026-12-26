@@ -248,7 +248,6 @@ img { display: block; max-width: 100%; }
   .main-nav > a:not(.nav-cart) { padding: 13px 4px; border-bottom: 1px solid var(--line); font-size: 13px; }
   .main-nav > a.active::after { right: auto; bottom: 8px; width: 21px; }
   .nav-cart { width: fit-content; margin-top: 13px; }
-  .main-nav > a.nav-account { min-height: 44px; margin-top: 13px; padding: 0 16px; align-self: flex-start; border: 1px solid var(--plum); border-radius: 12px; }
   .hero { width: calc(100% - 32px); min-height: auto; margin: 20px auto 29px; padding: 31px 23px 21px; grid-template-columns: 1fr; gap: 10px; border-radius: 22px; }
   .hero h1 { margin-top: 16px; font-size: clamp(42px, 11vw, 59px); }
   .hero-copy > p { max-width: 500px; margin: 13px 0 18px; font-size: 13px; }
@@ -323,7 +322,8 @@ img { display: block; max-width: 100%; }
 }
 
 .nav-account { min-height: 46px; padding: 0 19px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid var(--plum); border-radius: 13px; color: #fff; background: var(--plum); box-shadow: 0 5px 14px rgba(116, 41, 54, .18); font-size: 13px; font-weight: 700; letter-spacing: .01em; transition: background .18s, box-shadow .18s, transform .18s; }
-.main-nav > a.nav-account { padding: 0 19px; }
+.main-nav > a.nav-account { padding: 0 19px; color: #fff; }
+.main-nav > a.nav-account:hover, .main-nav > a.nav-account.active { color: #fff; }
 .nav-account:hover { color: #fff; background: var(--plum-dark); border-color: var(--plum-dark); box-shadow: 0 7px 18px rgba(72, 23, 34, .22); transform: translateY(-1px); }
 .preview-banner { padding: 9px 16px; color: #654900; background: #fff1c8; font-size: 10px; font-weight: 600; line-height: 1.5; text-align: center; }
 .dish-rating.no-rating { color: #77736b; }
@@ -453,7 +453,7 @@ img { display: block; max-width: 100%; }
 }
 @media (max-width: 720px) {
   .main-nav { align-items: stretch; }
-  .main-nav .nav-account { width: fit-content; margin-top: 10px; }
+  .main-nav > a.nav-account { min-height: 44px; width: fit-content; margin-top: 13px; padding: 0 16px; align-self: flex-start; border: 1px solid var(--plum); border-radius: 12px; }
   .account-layout { grid-template-columns: 1fr; }
   .account-shortcuts { grid-row: 1; }
   .auth-card { padding: 20px; }
