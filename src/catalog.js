@@ -76,3 +76,11 @@ export function filterMenuItems(items, query, category) {
     return matchesCategory && (!search || searchableText.includes(search));
   });
 }
+
+export function resolveFavoriteItems(menuItems, favoriteIds, fallbackItems = []) {
+  const menuItemIds = new Set(menuItems.map((item) => item.id));
+  return [
+    ...menuItems.filter((item) => favoriteIds.has(item.id)),
+    ...fallbackItems.filter((item) => favoriteIds.has(item.id) && !menuItemIds.has(item.id)),
+  ];
+}

@@ -33,7 +33,7 @@ import {
   X,
 } from "lucide-react";
 import { Link, NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
-import { filterMenuItems, normalizeMenuItem } from "./catalog.js";
+import { filterMenuItems, normalizeMenuItem, resolveFavoriteItems } from "./catalog.js";
 import { firebaseConfigured } from "./firebase-config.js";
 import { paneerImage, pizzaImage, sampleDishes } from "./menu-data.js";
 import { AuthProvider, useAuth } from "./auth.jsx";
@@ -758,7 +758,7 @@ function AuthPanel({ setNotice }) {
 function FavoritesPage({ menuItems, setNotice }) {
   const { user, loading } = useAuth();
   const { favoriteIds, toggleDishFavorite } = useFavorites(user, setNotice);
-  const favorites = menuItems.filter((dish) => favoriteIds.has(dish.id));
+  const favorites = resolveFavoriteItems(menuItems, favoriteIds, sampleDishes);
 
   return <PageShell eyebrow="YOUR PERSONAL SHORTLIST" title={<>The ones you <span className="title-accent">love.</span></>} description="Your saved dishes, ready whenever the craving hits.">
     {loading ? <div className="empty-state"><LoaderCircle className="spin" size={26} /><p>Loading your account…</p></div>

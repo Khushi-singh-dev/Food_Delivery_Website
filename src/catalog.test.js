@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { filterMenuItems, normalizeMenuItem } from "./catalog.js";
+import { filterMenuItems, normalizeMenuItem, resolveFavoriteItems } from "./catalog.js";
 
 test("normalizes a published menu item with live price, rating, and image", () => {
   const item = normalizeMenuItem("berry-cheesecake", {
@@ -72,4 +72,26 @@ test("searches dynamic names, aliases, and categories", () => {
   assert.deepEqual(filterMenuItems(items, "mascarpone", "All").map((item) => item.id), ["tiramisu"]);
   assert.deepEqual(filterMenuItems(items, "", "Desserts").map((item) => item.id), ["tiramisu"]);
   assert.deepEqual(filterMenuItems(items, "", "Popular").map((item) => item.id), ["samosa"]);
+});
+
+test("resolves saved sample dishes when the live menu is empty", () => {
+  const samples = [
+    { id: "sample-pizza", name: "Sample pizza" },
+    { id: "sample-dessert", name: "Sample dessert" },
+  ];
+
+  assert.deepEqual(
+    resolveFavoriteItems([], new Set(["sample-dessert"]), samples),
+    [samples[1]],
+  );
+});
+
+test("prefers live menu details over a matching sample favorite", () => {
+  const liveDish = { id: "shared-id", name: "Live dish" };
+  const sampleDish = { id: "shared-id", name: "Sample dish" };
+
+  assert.deepEqual(
+    resolveFavoriteItems([liveDish], new Set(["shared-id"]), [sampleDish]),
+    [liveDish],
+  );
 });
